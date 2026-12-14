@@ -37,11 +37,18 @@
         {%- assign display_name = name | append: mark -%}
     {%- endif -%}
     
+    {%- comment -%}
+        An author list long enough to be cut short carries a literal "…" where the names
+        were dropped, as in: X. Feng, A. Rettig, J. Witek, … P. J. Robinson, … et al.
+        Nothing follows an ellipsis but a space; a comma would read as another name.
+    {%- endcomment -%}
+    {%- if key == "…" -%}{%- assign sep = " " -%}{%- else -%}{%- assign sep = ", " -%}{%- endif -%}
+
     {%- if info['url'] -%}
-        <a class="text-body" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}, {% endif -%}
+        <a class="text-body" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}{{ sep }}{% endif -%}
     {%- else -%}
         <span class="text-body">
-            {{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}
+            {{ display_name }}{%- if forloop.index < authors.size -%}{{ sep }}{% endif -%}
         </span>
     {%- endif -%}
 
